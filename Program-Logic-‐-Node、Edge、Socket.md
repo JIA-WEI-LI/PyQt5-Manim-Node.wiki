@@ -1,5 +1,3 @@
-# Program Logic - Node、Edge、Socket
-
 > 下圖為 Node、Edge、Socket 相關類別內部參數、內定義類總覽
 ```mermaid
 classDiagram
