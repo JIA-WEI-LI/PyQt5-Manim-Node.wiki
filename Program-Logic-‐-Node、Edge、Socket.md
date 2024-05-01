@@ -236,7 +236,7 @@ classDiagram
     }
 ```
 
-## 基本架構簡介
+## 基本架構 -- Node
 ### Node（節點邏輯框架） 
 `Node(self, scene, title="Undefined Node", input=[], output=[])`
 * Node 類別負責定義節點的基本屬性和行為，如節點的標題、輸入和輸出端口等。
@@ -246,12 +246,12 @@ classDiagram
   * `updateConnectedEdges`：間接更新連結線段
   * `remove`：移除自身相關元件後，間接移除自身元件
 * 透過繼承類別方法，可快速建立自製節點。
-
+---
 ### NodeGraphicsNode（節點繪製）
 `NodeGraphicsNode(self, node ,parent=None)`
 * NodeGraphicsNode 負責在 GUI 界面上繪製節點的外觀，並處理與節點相關的圖形與事件交互。
 * 它與 Node 類別相關聯，用於在 GUI 中顯示和操作對應的節點。
-
+---
 ### NodeContentWidget（節點內容元件）
 `NodeContentWidget(self, node, parent=None)`
 * `NodeContentWidget` 可支援 `Node` 內部自行增列不同類型元件，透過調用 `BLENDERSTYLEWIDGET` 資料夾可獲得多個已定義元件內容
@@ -263,6 +263,16 @@ classDiagram
   * `addLineEdit(self, text:str, **kwargs)`：新增單行文字輸入框
   * `addProgressBar(self, label:str="Value", minimum:int=0, maximum:int=10, **kwargs)`：新增可控制進度條，額外參數 `initial_percent`
   * `addPushButton(self, text:str, **kwargs)`：新增按紐
+  * `addSpinBox(self, label:str="Value", **kwargs)`：新增可控制數值調整器，目前尚存問題
 ---
 
-### 
+## 基本架構 -- Edge
+### Edge（連結線邏輯框架）
+`Edge(self, scene, start_socket:Socket=None, end_socket:Socket=None, edge_type=EDGE_TYPE_DIRECT)`
+* 連結線用於表示節點之間的連接關係
+* 繼承自 `Serializable`，可自行進行序列化。
+* 內部代碼涵蓋
+  * `updatePositions(self)`：更新有連結到的連結點
+  * `remove_from_sockets(self)`：判斷移除連結點
+  * `remove`：移除自身相關元件後，間接移除自身元件
+---
